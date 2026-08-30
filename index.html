@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تكسي أحمد الدرابيع</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b0f14;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* الهيدر */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(11, 15, 20, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .navbar {
+            max-width: 1100px;
+            margin: auto;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #d4af37;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .phone {
+            color: white;
+            font-size: 15px;
+        }
+
+        /* القسم الرئيسي */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 20px 50px;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(11,15,20,0.97),
+                    rgba(11,15,20,0.55)
+                ),
+                url("taxi.jpg");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(212,175,55,0.15);
+            color: #d4af37;
+            border: 1px solid rgba(212,175,55,0.4);
+            padding: 9px 16px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 48px;
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+
+        h1 span {
+            color: #d4af37;
+        }
+
+        .hero p {
+            color: #c7c7c7;
+            line-height: 1.8;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .order-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+            padding: 16px 28px;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #d4af37, #f5d76e);
+            color: #111;
+            transition: 0.3s;
+        }
+
+        .order-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* معلومات */
+        .features {
+            padding: 70px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            color: #d4af37;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: #121820;
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid #242d38;
+            text-align: center;
+        }
+
+        .card .icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .card p {
+            color: #a9b0b8;
+            line-height: 1.6;
+        }
+
+        /* الطلب */
+        .booking {
+            background: #10151c;
+            padding: 70px 20px;
+        }
+
+        .booking-container {
+            max-width: 700px;
+            margin: auto;
+            background: #171e27;
+            padding: 25px;
+            border-radius: 25px;
+            border: 1px solid #283341;
+        }
+
+        .booking-container h2 {
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ddd;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #303c4a;
+            background: #0e1319;
+            color: white;
+            margin-bottom: 18px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        textarea {
+            resize: none;
+            height: 100px;
+        }
+
+        .location-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid #d4af37;
+            background: transparent;
+            color: #d4af37;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 18px;
+        }
+
+        .location-status {
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+
+        .whatsapp-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            background: #25D366;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* قسم السائق */
+        .driver {
+            padding: 70px 20px;
+            text-align: center;
+        }
+
+        .driver-box {
+            max-width: 500px;
+            margin: auto;
+            background: #121820;
+            padding: 30px;
+            border-radius: 25px;
+            border: 1px solid #2a3440;
+        }
+
+        .driver-avatar {
+            width: 90px;
+            height: 90px;
+            margin: auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d4af37, #8d6b13);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .driver-box h2 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .driver-box p {
+            color: #aaa;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            border-top: 1px solid #202833;
+        }
+
+        /* زر واتساب ثابت */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #25D366;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            text-decoration: none;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            z-index: 1000;
+        }
+
+        @media (max-width: 700px) {
+
+            h1 {
+                font-size: 35px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                background-position: 60% center;
+            }
+
+            .hero-content {
+                text-align: center;
+                width: 100%;
+            }
+
+            .order-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .phone {
+                font-size: 12px;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">🚕 تكسي أحمد الدرابيع</div>
+        <div class="phone">📞 0771364061</div>
+    </div>
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            ⭐ خدمة نقل خاصة وآمنة
+        </div>
+
+        <h1>
+            مشوارك يبدأ مع
+            <span>أحمد الدرابيع</span>
+        </h1>
+
+        <p>
+            خدمة تكسي خاصة توفر لك الراحة والأمان.
+            اطلب رحلتك بسهولة وسيتم التواصل معك مباشرة عبر واتساب.
+        </p>
+
+        <button class="order-btn" onclick="goToBooking()">
+            🚕 اطلب تكسي الآن
+        </button>
+
+    </div>
+
+</section>
+
+
+<section class="features">
+
+    <div class="section-title">
+        <h2>لماذا تختارنا؟</h2>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🚕</div>
+            <h3>سيارة مريحة</h3>
+            <p>
+                سيارة نظيفة ومريحة لرحلاتك اليومية.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📍</div>
+            <h3>تحديد موقعك</h3>
+            <p>
+                يمكنك تحديد موقعك الحالي بسهولة.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💬</div>
+            <h3>طلب عبر واتساب</h3>
+            <p>
+                أرسل طلبك مباشرة إلى السائق.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="booking" id="booking">
+
+    <div class="booking-container">
+
+        <h2>🚕 اطلب رحلتك الآن</h2>
+
+
+        <label>📍 موقع الانطلاق</label>
+
+        <input
+            type="text"
+            id="pickup"
+            placeholder="اكتب موقع الانطلاق"
+        >
+
+
+        <button
+            class="location-btn"
+            onclick="getLocation()"
+        >
+            📍 استخدام موقعي الحالي
+        </button>
+
+        <div
+            class="location-status"
+            id="locationStatus"
+        >
+            يمكنك كتابة موقعك أو استخدام GPS
+        </div>
+
+
+        <label>🏁 الوجهة</label>
+
+        <input
+            type="text"
+            id="destination"
+            placeholder="إلى أين تريد الذهاب؟"
+        >
+
+
+        <label>👥 عدد الركاب</label>
+
+        <select id="passengers">
+
+            <option>راكب واحد</option>
+
+            <option>راكبان</option>
+
+            <option>3 ركاب</option>
+
+            <option>4 ركاب</option>
+
+        </select>
+
+
+        <label>🕐 وقت الرحلة</label>
+
+        <select id="time">
+
+            <option>الآن</option>
+
+            <option>بعد قليل</option>
+
+            <option>تحديد وقت لاحق</option>
+
+        </select>
+
+
+        <label>📝 ملاحظات للسائق</label>
+
+        <textarea
+            id="notes"
+            placeholder="أي ملاحظات إضافية..."
+        ></textarea>
+
+
+        <button
+            class="whatsapp-btn"
+            onclick="sendWhatsApp()"
+        >
+            💬 إرسال الطلب عبر واتساب
+        </button>
+
+    </div>
+
+</section>
+
+
+<section class="driver">
+
+    <div class="driver-box">
+
+        <div class="driver-avatar">
+            🚕
+        </div>
+
+        <h2>أحمد الدرابيع</h2>
+
+        <p>
+            سائق تكسي خاص
+        </p>
+
+        <p>
+            📞 0771364061
+        </p>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    © 2026 تكسي أحمد الدرابيع - جميع الحقوق محفوظة
+
+</footer>
+
+
+<a
+    href="#"
+    class="floating-whatsapp"
+    onclick="quickWhatsApp()"
+>
+    💬
+</a>
+
+
+<script>
+
+    function goToBooking() {
+
+        document
+            .getElementById("booking")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }
+
+
+
+    let currentLatitude = "";
+    let currentLongitude = "";
+
+
+
+    function getLocation() {
+
+        const status =
+            document.getElementById("locationStatus");
+
+
+        if (!navigator.geolocation) {
+
+            status.innerHTML =
+                "❌ جهازك لا يدعم تحديد الموقع";
+
+            return;
+
+        }
+
+
+        status.innerHTML =
+            "⏳ جاري تحديد موقعك...";
+
+
+        navigator.geolocation.getCurrentPosition(
+
+            function(position) {
+
+                currentLatitude =
+                    position.coords.latitude;
+
+                currentLongitude =
+                    position.coords.longitude;
+
+
+                document
+                    .getElementById("pickup")
+                    .value =
+                    "موقعي الحالي";
+
+
+                status.innerHTML =
+                    "✅ تم تحديد موقعك بنجاح";
+
+
+            },
+
+
+            function() {
+
+                status.innerHTML =
+                    "❌ لم نتمكن من تحديد موقعك، اكتب موقعك يدويًا";
+
+            }
+
+        );
+
+    }
+
+
+
+    function sendWhatsApp() {
+
+        const pickup =
+            document.getElementById("pickup").value;
+
+        const destination =
+            document.getElementById("destination").value;
+
+        const passengers =
+            document.getElementById("passengers").value;
+
+        const time =
+            document.getElementById("time").value;
+
+        const notes =
+            document.getElementById("notes").value;
+
+
+        if (
+            pickup === "" ||
+            destination === ""
+        ) {
+
+            alert(
+                "يرجى إدخال موقع الانطلاق والوجهة"
+            );
+
+            return;
+
+        }
+
+
+        let locationText = "";
+
+
+        if (
+            currentLatitude !== "" &&
+            currentLongitude !== ""
+        ) {
+
+            locationText =
+                "\n📍 رابط الموقع الحالي:\n" +
+                "https://www.google.com/maps?q=" +
+                currentLatitude +
+                "," +
+                currentLongitude;
+
+        }
+
+
+        const message =
+
+`🚕 *طلب تكسي جديد*
+
+👤 *العميل يريد رحلة*
+
+📍 *موقع الانطلاق:*
+${pickup}
+
+🏁 *الوجهة:*
+${destination}
+
+👥 *عدد الركاب:*
+${passengers}
+
+🕐 *وقت الرحلة:*
+${time}
+
+📝 *ملاحظات:*
+${notes || "لا يوجد"}
+
+${locationText}
+
+---
+🚕 تم إرسال الطلب من موقع تكسي أحمد الدرابيع`;
+
+
+        /* الرقم مخفي عن المستخدم بصيغة دولية
+           لكن الرقم الظاهر بالموقع أردني */
+
+        const driverNumber =
+            "962771364061";
+
+
+        const whatsappLink =
+            "https://wa.me/" +
+            driverNumber +
+            "?text=" +
+            encodeURIComponent(message);
+
+
+        window.open(
+            whatsappLink,
+            "_blank"
+        );
+
+    }
+
+
+
+    function quickWhatsApp() {
+
+        const driverNumber =
+            "962771364061";
+
+
+        const message =
+            "مرحباً أحمد، أريد الاستفسار عن خدمة التكسي 🚕";
+
+
+        window.open(
+
+            "https://wa.me/" +
+            driverNumber +
+            "?text=" +
+            encodeURIComponent(message),
+
+            "_blank"
+
+        );
+
+    }
+
+</script>
+
+</body>
+</html>
